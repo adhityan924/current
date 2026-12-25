@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Current | </title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=23">
+<script type="module" src="app.mjs?v=23"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <img src="mark.svg" alt="" width="34" height="34"><strong>Current</strong>
+  <button id="about">Data notes</button>
+  <button id="live">Go live</button>
+</div></header>
+<main class="wrap">
+  <div id="message" role="status">Loading the saved stream…</div>
+  <div id="dashboard" hidden>
+    <div class="toolbar">
+      <div class="source"><span id="badge"></span><span id="stamp"></span></div>
+      <div class="filters">
+        <button id="csv" disabled>Export CSV</button>
+        <select id="type" aria-label="Post type"><option value="all">All English posts</option><option value="threads">Original posts</option><option value="replies">Replies only</option></select>
+        <div class="tabs" id="window" role="group" aria-label="Time window">
+          <button value="1">1 min</button><button value="5" aria-pressed="true">5 min</button><button value="10">10 min</button>
+        </div>
+      </div>
+    </div>
+    <div class="workspace">
+      <section class="primaryPanel">
+        <div class="row head">
+          <div><h1>Bluesky topics</h1><p id="subtitle"></p></div>
+          <div class="tabs" id="mode" role="group" aria-label="Visualization">
+            <button value="graph" aria-pressed="true">Connections</button><button value="stream">Stream</button>
+          </div>
+        </div>
+        <div id="plot"></div>
+        <div id="insight"></div>
+        <div class="row caption"><span id="caption"></span><span id="interval"></span></div>
+        <div class="transport">
+          <button id="play" aria-label="Replay recording"></button>
+          <input type="range" id="position" min="1" max="180" value="180" aria-label="End of window">
+          <output id="clock" for="position"></output>
+          <button id="latest">Latest</button>
+        </div>
+      </section>
+      <section class="ranking">
+        <div class="row head"><h2>Topic ranking</h2><select id="sort" aria-label="Rank topics by"><option value="count">Most active</option><option value="change">Fastest rising</option></select></div>
+        <div class="rank labels"><span>Topic</span><span>Trend</span><span>Posts</span><span>Change</span></div>
+        <div id="ranks"></div>
+        <p id="comparison"></p>
+      </section>
+    </div>
+    <section class="detail">
+      <div><div class="row"><h2 id="selection"></h2></div>
+        <div class="row numbers"><div><b id="share"></b><small>of posts match this topic</small></div></div>
+      </div>
+      <div><h3>Matching words</h3><div id="words"></div></div>
+      <div><h3>Appears alongside</h3><div id="related"></div></div>
+    </section>
+    <footer><span>Source · Bluesky Jetstream</span><span>UTC · A post can match several topics</span></footer>
+  </div>
+</main>
+<dialog id="notes">
+  <div class="row"><h2>How to read Current</h2><button id="close">Close</button></div>
+  <h3>What counts as a post?</h3>
+  <p>Public Bluesky post creations tagged as English, counted by the time Jetstream received them. Original posts include quotes. Edits, deletions and reposts do not change these counts. Repeated posts by one person can affect the ranking.</p>
+  <h3>What is a topic?</h3>
+  <p>Each topic has a fixed list of words. One post can match several topics. A word like “game” might mean sport or a video game. The method misses synonyms and cannot infer intent. Connections count posts that matched both topics.</p>
+  <h3>How is change measured?</h3>
+  <p>Change is the difference in matching posts versus the immediately preceding window of equal length. Gaps and short samples disable the comparison. The ribbon shows volume by topic every ten seconds. Counts in the table are exact for the selected sample.</p>
+  <h3>How do I read the atlas?</h3>
+  <p>Each light represents a topic match, up to 600 lights per cluster. A post can light several clusters. Cluster locations are fixed for comparison. Curves show shared posts. The brighter paths touch your selection. Overlap divides the largest shared count by the selected topic's total in this window. The paths have no direction.</p>
+  <h3>What happens when I go live?</h3>
+  <p>Current connects directly to the public <a href="https://bsky.network/docs/jetstream/" target="_blank" rel="noreferrer">Bluesky Jetstream</a>, catches up from recent history and follows new events. Counts are held in memory. No post text or profile information is saved.</p>
+  <p id="quality"></p>
+</dialog>
+<noscript>Enable JavaScript to view the stream.</noscript>
+</body></html>
